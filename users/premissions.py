@@ -4,6 +4,7 @@ from rest_framework.permissions import BasePermission
 class CanRegisterOrAdmin(BasePermission):
     """открыт анонимам (регистрация) и суперу.
     Залогиненный обычный юзер создавать новых пользователей не может."""
+
     def has_permission(self, request, view):
         if not request.user.is_authenticated:
             return True

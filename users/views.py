@@ -2,11 +2,13 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import ModelViewSet
 
 from users.models import User
+from users.paginators import UsersPaginator
 from users.premissions import CanRegisterOrAdmin
 from users.serializers import UserSerializer
 
 class UsersViewSet(ModelViewSet):
     serializer_class = UserSerializer
+    pagination_class = UsersPaginator
 
     def get_queryset(self):
         user = self.request.user
